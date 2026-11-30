@@ -1,0 +1,80 @@
+CSE233 - Assignment 2: Basic forks and C Style Development
+Name: Habiba Khlaid Isamil    ID: 24100533
+
+PART 1: THE CODE EXAMPLES FROM LAB 5
+----------------------------------------------------------
+
+Exercise 1 - process_creation.c
+  The program calls fork(), which creates a new process (the child) from the
+  running process (the parent). Both continue from the same line, and fork()
+  returns a different value in each:
+    - 0 in the child process
+    - a value greater than 0 (the child's PID) in the parent process
+    - a negative value if the fork failed
+  The if / else if / else uses this value to print "This is the child
+  process" or "This is the parent process", or "Fork failed!". getpid()
+  returns the PID of the process that calls it, so the two lines show two
+  different PIDs. The order of the two lines can change between runs.
+  Commands:
+    gcc process_creation.c -o process_creation
+    ./process_creation
+
+Exercise 2 - Starting a process in the background
+  "sleep 300 &" starts the sleep command for 300 seconds. The & operator
+  runs it in the background so the terminal is free to use. "jobs" lists
+  the background processes.
+
+Exercise 3 - Stopping a process
+  "ps aux | grep sleep" lists the processes and keeps only the lines that
+  contain "sleep", which shows the PID of the sleep process.
+  "kill <PID>" stops the process.
+  Running "ps aux | grep sleep" again verifies that it is no longer running.
+
+Exercise 4 - Pausing and resuming a process
+  "kill -STOP <PID>" pauses the process.
+  "kill -CONT <PID>" resumes the process.
+
+Exercise 5 - file1.c and file2.c
+  file1.c contains the function hello(), which prints "Hello from file1!".
+  file2.c declares hello() with "void hello();" and calls it from main().
+  Each file alone is incomplete: file1.c has no main(), and file2.c does not
+  contain the body of hello(). Compiling them together with
+    gcc file1.c file2.c -o output_program
+  links them into one program, and ./output_program prints
+  "Hello from file1!".
+  Task: after changing the message in file1.c and compiling again, the
+  program prints the new message. The linker builds a new executable that
+  combines the updated file1.c with file2.c.
+
+Exercise 6 - simple_program.c
+  A simple program that prints one line using printf(). After compiling it
+  with gcc simple_program.c -o simple_program, the command
+    ldd simple_program
+  lists the shared libraries the program uses when it runs. printf() is not
+  written in our file, so the program depends on a shared library, which is
+  the C library (libc.so.6) shown in the ldd output, together with the
+  other entries that ldd lists.
+
+PART 2: THE JOB OF THE LINKER
+----------------------------------------------------------
+Following the diagram in Lab 5: the source code goes through the translator
+(compiler) and becomes object code. The linker takes the object code and
+joins it together, with the code it needs from other files and libraries,
+into one executable file. In Exercise 5, the linker connects the call to
+hello() in file2.c with the function hello() defined in file1.c, so the two
+separate C files become one working program.
+
+PART 3: THE JOB OF THE LOADER
+----------------------------------------------------------
+Following the same diagram: the loader takes the executable file and loads
+it into memory so it can run. It also brings in the shared libraries that
+the program needs when it runs. In Exercise 6, ldd shows the libraries that
+are loaded for simple_program.
+
+PART 4: MAKEFILE, README, LICENSE AND GITHUB
+----------------------------------------------------------
+Makefile: "make" compiles each of the examples with gcc, and "make run" runs
+each program, including ldd on simple_program.
+README.md: written based on makeareadme.com.
+License: MIT, an open source license.
+GitHub: the project is uploaded to a public repository.
